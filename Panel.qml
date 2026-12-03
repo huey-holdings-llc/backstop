@@ -39,7 +39,7 @@ Panel {
 
   // Last parsed status JSON; null until the service's first read answers.
   readonly property var st: svcReady ? svc.st : null
-  readonly property string helperError: svcReady ? svc.cliError : "OmaBackup service unavailable"
+  readonly property string helperError: svcReady ? svc.cliError : "Backstop service unavailable"
   property string actionError: ""
   // A neutral counterpart to actionError: an action that succeeded and had
   // nothing to do still owes the user a sentence, and the red one would lie.
@@ -385,11 +385,11 @@ Panel {
     anchors.fill: parent
     bar: root.bar
     Accessible.role: Accessible.Button
-    Accessible.name: "OmaBackup: " + root.stateText
+    Accessible.name: "Backstop: " + root.stateText
     text: root.barGlyph + root.barLabel
     active: root.sysState === "fault"
     fontSize: root.barLabel ? Style.font.bodySmall : Style.bar.iconFont
-    tooltipText: "OmaBackup: " + root.stateText
+    tooltipText: "Backstop: " + root.stateText
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) root.refresh()
       else root.toggle()
@@ -441,7 +441,7 @@ Panel {
             id: hero
             readonly property string heroState: root.sysState
             width: parent.width
-            title: "OmaBackup"
+            title: "Backstop"
             meta: root.snapshotRunning ? "Snapshot running…" : root.stateText
             foreground: root.foreground
             fontFamily: root.fontFamily
