@@ -853,8 +853,8 @@ snapshot_notify_new_drift() {
   [[ -n "${SNAP_NEW_DRIFT:-}" ]] || return 0
   # One line of body on purpose: a multi-line notification body is truncated by
   # most daemons anyway, and the report itself is one command away.
-  notify "OmaBackup: new unbacked config" \
-    "$(printf '%s' "$SNAP_NEW_DRIFT" | grep -c . || true) new item(s). Run: omabackup drift"
+  notify "Backstop: $(printf '%s' "$SNAP_NEW_DRIFT" | grep -c . || true) new unbacked path(s)" \
+    "Triage from the Backstop badge in the bar, or run: omabackup drift"
 }
 
 # snapshot_result STATE: the one JSON object this verb contracts to produce,

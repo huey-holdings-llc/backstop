@@ -162,13 +162,13 @@ cmd_notify_failure() {
       if declare -F health_write_status >/dev/null; then
         ( config_load >/dev/null 2>&1 && health_write_status >/dev/null 2>&1 ) || true
       fi
-      notify "OmaBackup: snapshot FAILED" "Run: omabackup status, then journalctl --user -u omabackup-snapshot -n 50" critical ;;
+      notify "Backstop: snapshot FAILED" "Run: omabackup status, then journalctl --user -u omabackup-snapshot -n 50" critical ;;
     selftest)
       if [[ "$result" == timeout ]]; then
-        notify "OmaBackup: weekly self-test ran out of time" \
+        notify "Backstop: weekly self-test ran out of time" \
           "It was stopped before it finished, so nothing was proven either way. Run: omabackup self-test --real (backups are still running)"
       else
-        notify "OmaBackup: weekly self-test failed" \
+        notify "Backstop: weekly self-test failed" \
           "Run: omabackup self-test --real (backups are still running)" critical
       fi ;;
     *) usage_die "notify-failure snapshot|selftest [RESULT]" ;;

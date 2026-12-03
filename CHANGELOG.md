@@ -12,6 +12,15 @@ The plugin's display name is now Backstop, and the repository moves to
 first. The command (`omabackup`), the plugin id, the units and every path stay
 as they were, so an existing install is unaffected.
 
+The "new unbacked config" notification now says where to look. It used to
+name only the command `omabackup drift`, under the old name, so it read as
+unrelated to the badge in the bar that shows the same list. It is now titled
+"Backstop: N new unbacked path(s)" and says to triage from the Backstop badge
+in the bar, or run `omabackup drift`. The other notifications, the badge
+tooltip, the popup title, the setup card and the setup messages say Backstop
+too. The `.bashrc` login-check marker and the snapshot commit identity keep
+the old name, so `setup --remove` still finds the line on an existing install.
+
 ### Fixed
 
 `self-test --real`, the weekly unit, no longer fails on a machine whose own
