@@ -404,7 +404,7 @@ setup_remote() {
   for pw_url in ${pw_urls[@]+"${pw_urls[@]}"}; do
     [[ -n "$pw_url" ]] || continue
     remote_url_has_password "$pw_url" || continue
-    die "the remote URL carries a password ($(remote_url_display "$pw_url")); OmaBackup will not store one. Use an SSH remote, or HTTPS with a credential helper (git config credential.helper), fix origin with: git -C $DATA_REPO remote set-url origin <url> (and git -C $DATA_REPO remote set-url --push --delete origin <url> if a push URL is set), then rerun setup"
+    die "the remote URL carries a password ($(remote_url_display "$pw_url")); Backstop will not store one. Use an SSH remote, or HTTPS with a credential helper (git config credential.helper), fix origin with: git -C $DATA_REPO remote set-url origin <url> (and git -C $DATA_REPO remote set-url --push --delete origin <url> if a push URL is set), then rerun setup"
   done
   if [[ $trust == 1 && -n "$target" ]] && remote_is_github "$target"; then
     die "GitHub remotes are verified automatically; trust is only for other hosts"
@@ -435,7 +435,7 @@ setup_remote() {
     # The trust question is only ever asked interactively: confirm's safe
     # default is no, so an unattended run (--yes, or no tty) leaves a
     # non-GitHub remote untrusted unless --trust-remote said otherwise.
-    if [[ $trust == 0 && $yes == 0 ]] && confirm "This remote is not on GitHub, so OmaBackup cannot check that it is private. Push to it anyway? Only say yes if you know it is private." 0; then
+    if [[ $trust == 0 && $yes == 0 ]] && confirm "This remote is not on GitHub, so Backstop cannot check that it is private. Push to it anyway? Only say yes if you know it is private." 0; then
       trust=1
     fi
     [[ $trust == 0 ]] && warn "non-GitHub remote left untrusted: commits will not be pushed until remote.trusted is true"
@@ -546,7 +546,7 @@ setup_unnag() {
   local rc="$HOME/.bashrc" tmp
   [[ -f "$rc" ]] || return 0
   grep -qxF -e "$NAG_LINE" -e "$NAG_COMMENT" "$rc" 2>/dev/null || return 0
-  tmp=$(mktemp "$(dirname "$rc")/.bashrc.omabackup.XXXXXX") || { warn "could not rewrite $rc; remove the OmaBackup login check by hand"; return 0; }
+  tmp=$(mktemp "$(dirname "$rc")/.bashrc.omabackup.XXXXXX") || { warn "could not rewrite $rc; remove the Backstop login check by hand"; return 0; }
   if awk -v cmt="$NAG_COMMENT" -v cmd="$NAG_LINE" '
       { lines[NR] = $0 }
       END {
@@ -567,10 +567,10 @@ setup_unnag() {
       }' "$rc" > "$tmp" \
     && chmod --reference="$rc" "$tmp" 2>/dev/null \
     && mv -f "$tmp" "$rc"; then
-    log "Removed the OmaBackup login check from ~/.bashrc"
+    log "Removed the Backstop login check from ~/.bashrc"
   else
     rm -f "$tmp"
-    warn "could not rewrite $rc; remove the OmaBackup login check by hand"
+    warn "could not rewrite $rc; remove the Backstop login check by hand"
   fi
 }
 
@@ -730,7 +730,7 @@ setup_check() {
     setup_check_line "$have_gum"      warn "gum"      "not installed, so setup takes its defaults instead of asking" "pacman -S gum"
     setup_check_line "$have_gitleaks" warn "gitleaks" "not installed, so snapshots commit locally and never push" "pacman -S gitleaks"
     setup_check_line "$have_systemd"  warn "systemd"  "systemctl not found, so nothing can back up on a timer" "pacman -S systemd"
-    setup_check_line "$cfg" warn "config" "OmaBackup is not set up on this machine yet" "omabackup setup"
+    setup_check_line "$cfg" warn "config" "Backstop is not set up on this machine yet" "omabackup setup"
     # Everything below reads the config, so it is only asked once there is one.
     if [[ $cfg == true ]]; then
       # The path is in the NAME, so the passing line carries it too: the

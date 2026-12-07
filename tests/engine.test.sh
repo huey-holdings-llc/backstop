@@ -4687,6 +4687,12 @@ if group 59 "the new-drift toast is normal urgency, and open --report shows the 
   has "a timer run with new drift sends the toast" "$(cat "$T/notify.log")" "new unbacked"
   eq "at normal urgency: new drift is news, not an emergency" \
     "$(grep 'new unbacked' "$T/notify.log" | grep -c -- '-u critical' || true)" "0"
+  # The toast named only a CLI command, under the plugin's old name, so it
+  # read as unrelated to the "Backstop" badge in the bar that shows the same
+  # list. It names the widget and points at the badge, and keeps the command.
+  has "the toast is titled with the widget's name" "$(grep 'new unbacked' "$T/notify.log")" "Backstop:"
+  has "the toast points at the badge in the bar" "$(grep 'new unbacked' "$T/notify.log")" "badge in the bar"
+  has "the toast still names the command" "$(grep 'new unbacked' "$T/notify.log")" "omabackup drift"
 
   # Triage opened a bare shell in the data repo. It opens the report the
   # popup is showing, argv only, the same launcher.

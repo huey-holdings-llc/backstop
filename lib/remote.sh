@@ -428,8 +428,8 @@ remote_push_if_ahead() {
         prev=$(cat "$stamp" 2>/dev/null || true)
       fi
       if [[ -z "$remote_head" || "$remote_head" != "$prev" ]]; then
-        notify "OmaBackup: remote diverged" "The remote has commits this machine does not, so backups keep committing locally and cannot push.
-See Troubleshooting, \"Remote has diverged\", in the OmaBackup README."
+        notify "Backstop: remote diverged" "The remote has commits this machine does not, so backups keep committing locally and cannot push.
+See Troubleshooting, \"Remote has diverged\", in the Backstop README."
         if [[ -n "$remote_head" ]]; then
           # shellcheck disable=SC2174  # -m only needs to land on the leaf dir; parents keep the default umask
           # WARN AND SKIP: the notification has already gone out, and a
