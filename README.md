@@ -296,6 +296,16 @@ not a wizard prompt).
 omarchy plugin update io.github.huey-holdings-llc.omabackup
 ```
 
+That needs a plugin directory that is a git checkout. A copy put there by
+`scripts/dev-install.sh` isn't one, and the command stops with "not a git
+checkout". Update that kind of install from your clone of this repository:
+
+```bash
+git pull
+scripts/dev-install.sh --enable
+omarchy-restart-shell
+```
+
 ## Remove
 
 ```bash
